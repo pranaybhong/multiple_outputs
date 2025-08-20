@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<process xmlns="http://xmlns.oracle.com/Rest_Practice/Project13/BPELProcess1">
+   <InputParameters>
+      <First_Name>First_Name320</First_Name>
+   </InputParameters>
+   <InputParameters>
+      <First_Name>First_Name321</First_Name>
+   </InputParameters>
+   <InputParameters>
+      <First_Name>First_Name322</First_Name>
+   </InputParameters>
+</process>

@@ -1,0 +1,148 @@
+<?xml version = "1.0" encoding = "UTF-8" ?>
+<!--
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  Oracle JDeveloper BPEL Designer 
+  
+  Created: Thu Jul 03 19:11:46 IST 2025
+  Author:  DAFIT007
+  Purpose: Synchronous BPEL Process
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+-->
+<process name="BPELProcess"
+               targetNamespace="http://xmlns.oracle.com/TASK/Multiple_Outputs/BPELProcess"
+               xmlns="http://docs.oasis-open.org/wsbpel/2.0/process/executable"
+               xmlns:client="http://xmlns.oracle.com/TASK/Multiple_Outputs/BPELProcess"
+               xmlns:ora="http://schemas.oracle.com/xpath/extension"
+               xmlns:bpelx="http://schemas.oracle.com/bpel/extension"
+               xmlns:ns1="http://xmlns.oracle.com/TASK/Multiple_Outputs/RestGetService"
+               xmlns:bpel="http://docs.oasis-open.org/wsbpel/2.0/process/executable"
+         xmlns:ui="http://xmlns.oracle.com/soa/designer"
+         xmlns:ns2="http://xmlns.oracle.com/pcbpel/adapter/db/TASK/Multiple_Outputs/dbReference"
+         xmlns:ns3="http://xmlns.oracle.com/pcbpel/adapter/db/top/dbReference"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns:ns4="http://xmlns.oracle.com/TASK/Call_service/BPELProcess1"
+         xmlns:oraext="http://www.oracle.com/XSL/Transform/java/oracle.tip.pc.services.functions.ExtFunc"
+         xmlns:bpm="http://xmlns.oracle.com/bpmn20/extensions"
+         xmlns:xp20="http://www.oracle.com/XSL/Transform/java/oracle.tip.pc.services.functions.Xpath20"
+         xmlns:ess="http://xmlns.oracle.com/scheduler" xmlns:hwf="http://xmlns.oracle.com/bpel/workflow/xpath"
+         xmlns:xref="http://www.oracle.com/XSL/Transform/java/oracle.tip.xref.xpath.XRefXPathFunctions"
+         xmlns:dvm="http://www.oracle.com/XSL/Transform/java/oracle.tip.dvm.LookupValue"
+         xmlns:bpws="http://schemas.xmlsoap.org/ws/2003/03/business-process/"
+         xmlns:xdk="http://schemas.oracle.com/bpel/extension/xpath/function/xdk"
+         xmlns:ids="http://xmlns.oracle.com/bpel/services/IdentityService/xpath"
+         xmlns:ldap="http://schemas.oracle.com/xpath/extension/ldap" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+         xmlns:ns5="http://xmlns.oracle.com/TASK/Multiple_response/BPELProcess1"
+         xmlns:ns6="http://xmlns.oracle.com/Rest_Practice/Project13/BPELProcess1">
+
+  <!-- 
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+      PARTNERLINKS                                                      
+      List of services participating in this BPEL process               
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  -->
+  <import namespace="http://xmlns.oracle.com/TASK/Multiple_Outputs/RestGetService"
+          location="../WSDLs/RestGetService.wsdl" importType="http://schemas.xmlsoap.org/wsdl/" ui:processWSDL="true"/>
+  <partnerLinks>
+    <!-- 
+      The 'client' role represents the requester of this service. It is 
+      used for callback. The location and correlation information associated
+      with the client role are automatically set using WS-Addressing.
+    -->
+    <partnerLink name="bpelprocess_client" partnerLinkType="ns1:RestGetService" myRole="RestGetServiceProvider"/>
+    <partnerLink name="dbReference" partnerLinkType="ns2:dbReference_plt" partnerRole="dbReference_role"/>
+    <partnerLink name="Single_service" partnerLinkType="ns4:BPELProcess1" partnerRole="BPELProcess1Provider"/>
+    <partnerLink name="Multiple_response" partnerLinkType="ns5:BPELProcess1" partnerRole="BPELProcess1Provider"/>
+  </partnerLinks>
+
+  <!-- 
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+      VARIABLES                                                        
+      List of messages and XML documents used within this BPEL process 
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  -->
+  <variables>
+    <!-- Reference to the message passed as input during initiation -->
+    <variable name="inputVariable" messageType="ns1:GET_inputMessage"/>
+
+    <!-- Reference to the message that will be returned to the requester-->
+    <variable name="outputVariable" messageType="ns1:GET_outputMessage"/>
+    <variable name="Invoke_dbReference_dbReferenceSelect_InputVariable"
+              messageType="ns2:dbReferenceSelect_inputParameters"/>
+    <variable name="Invoke_dbReference_dbReferenceSelect_OutputVariable" messageType="ns2:UserDataCollection_msg"/>
+    <variable name="Count" type="xsd:integer"/>
+    <variable name="Invoke_Single_service_process_InputVariable" messageType="ns4:BPELProcess1RequestMessage"/>
+    <variable name="Invoke_Single_service_process_OutputVariable" messageType="ns4:BPELProcess1ResponseMessage"/>
+    <variable name="Invoke_Multiple_response_process_InputVariable" messageType="ns5:BPELProcess1RequestMessage"/>
+    <variable name="Invoke_Multiple_response_process_OutputVariable" messageType="ns5:BPELProcess1ResponseMessage"/>
+    <variable name="Invoke_Multiple_response_process_InputVariable_1" messageType="ns5:BPELProcess1RequestMessage"/>
+    <variable name="Invoke_Multiple_response_process_OutputVariable_1" messageType="ns5:BPELProcess1ResponseMessage"/>
+  </variables>
+
+  <!-- 
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+     ORCHESTRATION LOGIC                                               
+     Set of activities coordinating the flow of messages across the    
+     services integrated within this business process                  
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+  -->
+  <sequence name="main">
+
+    <!-- Receive input from requestor. (Note: This maps to operation defined in BPELProcess.wsdl) -->
+    <receive name="receiveInput" partnerLink="bpelprocess_client" portType="ns1:RestGetService_ptt" operation="GET" variable="inputVariable" createInstance="yes"/>
+    <assign name="Assign1">
+      <copy>
+        <from>$inputVariable.request/ns3:name</from>
+        <to expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath1.0">$Invoke_dbReference_dbReferenceSelect_InputVariable.dbReferenceSelect_inputParameters/ns3:name</to>
+      </copy>
+      <copy>
+        <from>$Count+1</from>
+        <to expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath1.0">$Count</to>
+      </copy>
+    </assign>
+    <invoke name="Invoke_dbReference" partnerLink="dbReference"
+            portType="ns2:dbReference_ptt" operation="dbReferenceSelect"
+            inputVariable="Invoke_dbReference_dbReferenceSelect_InputVariable"
+            outputVariable="Invoke_dbReference_dbReferenceSelect_OutputVariable" bpelx:invokeAsDetail="no"/>
+    <forEach parallel="no" counterName="ForEach1Counter" name="ForEach1">
+      <startCounterValue>1</startCounterValue>
+      <finalCounterValue>count($Invoke_dbReference_dbReferenceSelect_OutputVariable.UserDataCollection/ns3:UserData)</finalCounterValue>
+      <scope name="Scope1">
+        <sequence>
+          <assign name="Assign2">
+            <copy>
+              <from>$Invoke_dbReference_dbReferenceSelect_OutputVariable.UserDataCollection/ns3:UserData[$ForEach1Counter]/ns3:firstname</from>
+              <to expressionLanguage="urn:oasis:names:tc:wsbpel:2.0:sublang:xpath1.0">$Invoke_Single_service_process_InputVariable.payload/ns4:input</to>
+            </copy>
+          </assign>
+          <invoke name="Invoke_Single_service" partnerLink="Single_service"
+                  portType="ns4:BPELProcess1" operation="process"
+                  inputVariable="Invoke_Single_service_process_InputVariable"
+                  outputVariable="Invoke_Single_service_process_OutputVariable" bpelx:invokeAsDetail="no"/>
+        </sequence>
+      </scope>
+    </forEach>
+    <assign name="Transformation2">
+      <bpelx:annotation>
+        <bpelx:pattern patternName="bpelx:transformation"></bpelx:pattern>
+      </bpelx:annotation>
+      <copy>
+        <from>ora:doXSLTransformForDoc("../Transformations/Transformation2_1.xsl", $Invoke_dbReference_dbReferenceSelect_OutputVariable.UserDataCollection)</from>
+        <to variable="Invoke_Multiple_response_process_InputVariable_1" part="payload"/>
+      </copy>
+    </assign>
+    <invoke name="Invoke_Multiple_response" partnerLink="Multiple_response" portType="ns5:BPELProcess1"
+            operation="process" inputVariable="Invoke_Multiple_response_process_InputVariable_1"
+            outputVariable="Invoke_Multiple_response_process_OutputVariable_1" bpelx:invokeAsDetail="no"/>
+    <assign name="Transformation1">
+      <bpelx:annotation>
+        <bpelx:pattern patternName="bpelx:transformation"></bpelx:pattern>
+      </bpelx:annotation>
+      <copy>
+        <from>ora:doXSLTransformForDoc("../Transformations/Transformation1_1.xsl", $Invoke_Multiple_response_process_OutputVariable_1.payload)</from>
+        <to variable="outputVariable" part="reply"/>
+      </copy>
+    </assign>
+    <!-- Generate reply to synchronous request -->
+    <reply name="replyOutput" partnerLink="bpelprocess_client" portType="ns1:RestGetService_ptt" operation="GET" variable="outputVariable"/>
+  </sequence>
+</process>

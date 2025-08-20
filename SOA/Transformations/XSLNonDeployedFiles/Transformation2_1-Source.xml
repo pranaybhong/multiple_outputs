@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<UserDataCollection xmlns="http://xmlns.oracle.com/pcbpel/adapter/db/top/dbReference">
+   <UserData>
+      <firstname>string130</firstname>
+      <lastname>string132</lastname>
+      <pincode>string134</pincode>
+      <address>string136</address>
+      <mobileno>string138</mobileno>
+      <id>string140</id>
+   </UserData>
+   <UserData>
+      <firstname>string142</firstname>
+      <lastname>string144</lastname>
+      <pincode>string146</pincode>
+      <address>string148</address>
+      <mobileno>string150</mobileno>
+      <id>string152</id>
+   </UserData>
+   <UserData>
+      <firstname>string154</firstname>
+      <lastname>string156</lastname>
+      <pincode>string158</pincode>
+      <address>string160</address>
+      <mobileno>string162</mobileno>
+      <id>string164</id>
+   </UserData>
+</UserDataCollection>

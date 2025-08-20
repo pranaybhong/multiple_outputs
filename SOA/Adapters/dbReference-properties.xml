@@ -1,0 +1,31 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+   <entry key="SOADEMODB.USER_DATA.LASTNAME:db_column_type">VARCHAR2</entry>
+   <entry key="SOADEMODB.USER_DATA.FIRSTNAME:db_column_not_null">false</entry>
+   <entry key="SOADEMODB.USER_DATA.ADDRESS:db_column_size">20</entry>
+   <entry key="SOADEMODB.USER_DATA.PINCODE:db_column_size">20</entry>
+   <entry key="SOADEMODB.USER_DATA.MOBILENO:db_column_size">20</entry>
+   <entry key="SOADEMODB.USER_DATA.ID:db_column_not_null">true</entry>
+   <entry key="SOADEMODB.USER_DATA.MOBILENO:db_column_not_null">false</entry>
+   <entry key="SOADEMODB.USER_DATA.ID:db_column_size">20</entry>
+   <entry key="SOADEMODB.USER_DATA:db_column_5">ID</entry>
+   <entry key="SOADEMODB.USER_DATA:db_column_4">MOBILENO</entry>
+   <entry key="SOADEMODB.USER_DATA.LASTNAME:db_column_size">20</entry>
+   <entry key="SOADEMODB.USER_DATA:db_column_3">ADDRESS</entry>
+   <entry key="SOADEMODB.USER_DATA.FIRSTNAME:db_column_type">VARCHAR2</entry>
+   <entry key="SOADEMODB.USER_DATA:db_column_2">PINCODE</entry>
+   <entry key="SOADEMODB.USER_DATA:db_column_1">LASTNAME</entry>
+   <entry key="return_single_result_set">false</entry>
+   <entry key="SOADEMODB.USER_DATA:db_column_0">FIRSTNAME</entry>
+   <entry key="SOADEMODB.USER_DATA.PINCODE:db_column_not_null">false</entry>
+   <entry key="SOADEMODB.USER_DATA:db_table_type">TABLE</entry>
+   <entry key="SOADEMODB.USER_DATA.ADDRESS:db_column_not_null">true</entry>
+   <entry key="SOADEMODB.USER_DATA.ADDRESS:db_column_type">VARCHAR2</entry>
+   <entry key="root_descriptor_alias">SOADEMODB.USER_DATA</entry>
+   <entry key="SOADEMODB.USER_DATA.PINCODE:db_column_type">VARCHAR2</entry>
+   <entry key="SOADEMODB.USER_DATA.MOBILENO:db_column_type">VARCHAR2</entry>
+   <entry key="SOADEMODB.USER_DATA.FIRSTNAME:db_column_size">20</entry>
+   <entry key="SOADEMODB.USER_DATA.ID:db_column_type">VARCHAR2</entry>
+   <entry key="SOADEMODB.USER_DATA.LASTNAME:db_column_not_null">false</entry>
+</properties>
